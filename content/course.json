@@ -1,0 +1,2009 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": 1,
+  "levels": [
+    {
+      "id": "basics",
+      "title": "Основы Java",
+      "order": 1
+    },
+    {
+      "id": "core",
+      "title": "Java Core",
+      "order": 2
+    },
+    {
+      "id": "advanced",
+      "title": "Продвинутая Java",
+      "order": 3
+    },
+    {
+      "id": "jvm",
+      "title": "JVM и производительность",
+      "order": 4
+    }
+  ],
+  "topics": [
+    {
+      "id": "types",
+      "title": "Типы и операторы",
+      "levelId": "basics",
+      "order": 1,
+      "theory": [
+        {
+          "text": "Примитивная переменная хранит значение, ссылочная — ссылку на объект или null. Типы операндов определяют, как JVM посчитает выражение. Деление двух int даёт целую часть, даже если результат затем присвоить double. Оператор && проверяет правый операнд только при истинном левом.",
+          "code": "int passed = 7, total = 2;\nSystem.out.println((double) passed / total);"
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Циклы",
+      "levelId": "basics",
+      "order": 2,
+      "theory": [
+        {
+          "text": "В for сначала выполняется инициализация, затем перед каждой итерацией проверяется условие, а после тела выполняется обновление. while также проверяет условие до тела, do-while — после. break завершает цикл, continue переходит к следующей итерации.",
+          "code": "int sum = 0;\nfor (int n : new int[]{2, 4, 6}) {\n    sum += n;\n}\nSystem.out.println(sum);"
+        }
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Классы и инкапсуляция",
+      "levelId": "core",
+      "order": 1,
+      "theory": [
+        {
+          "text": "Класс описывает поля и операции объекта. Конструктор устанавливает начальное состояние, а методы проверяют допустимость последующих изменений. private ограничивает доступ к деталям реализации. Если поле ссылается на изменяемый объект, при необходимости копируй вход и выход, чтобы его нельзя было изменить в обход методов.",
+          "code": "class Counter {\n    private int count;\n\n    public int increment() {\n        return ++count;\n    }\n}\nvar counter = new Counter();\nSystem.out.println(counter.increment());"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Коллекции",
+      "levelId": "core",
+      "order": 2,
+      "theory": [
+        {
+          "text": "List хранит последовательность с индексами, Set моделирует множество, Map связывает ключ со значением. Контракт интерфейса и свойства реализации нужно проверять отдельно. ArrayList сохраняет порядок элементов, HashSet не гарантирует порядок обхода, LinkedHashMap по умолчанию обходит записи в порядке вставки.",
+          "code": "var counts = new java.util.LinkedHashMap<String, Integer>();\nfor (String fruit : java.util.List.of(\"груша\", \"слива\", \"груша\")) {\n    counts.merge(fruit, 1, Integer::sum);\n}\nSystem.out.println(counts.get(\"груша\"));"
+        }
+      ]
+    },
+    {
+      "id": "equality",
+      "title": "equals и hashCode",
+      "levelId": "advanced",
+      "order": 1,
+      "theory": [
+        {
+          "text": "equals задаёт отношение равенства, а hashCode помогает найти кандидатов для более точной проверки. Равные объекты обязаны иметь одинаковый хеш. Коллизия допустима. Для значения, используемого как ключ хеш-таблицы, сохраняй неизменными данные, участвующие в равенстве.",
+          "code": "record Point(int x, int y) {}\nvar p = new Point(2, 4);\nvar q = new Point(2, 4);\nSystem.out.println(p.equals(q));\nSystem.out.println(p.hashCode() == q.hashCode());"
+        }
+      ]
+    },
+    {
+      "id": "threads",
+      "title": "Потоки и синхронизация",
+      "levelId": "advanced",
+      "order": 2,
+      "theory": [
+        {
+          "text": "Модель памяти Java определяет, какие записи видны другим потокам. Выход из synchronized предшествует следующему входу в тот же монитор по happens-before. Запись volatile предшествует последующему чтению того же поля по отношению порядка синхронизации, но составное обновление всё равно требует атомарной операции или блокировки. После успешного join видны действия завершившегося потока.",
+          "code": "int[] result = {0};\nThread worker = new Thread(() -> result[0] = 7);\nworker.start();\nworker.join();\nSystem.out.println(result[0]);"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Области памяти JVM",
+      "levelId": "jvm",
+      "order": 1,
+      "theory": [
+        {
+          "text": "Спецификация JVM выделяет общие кучу и область методов, а также собственный стек JVM и регистр pc для каждого потока. Вызов метода создаёт кадр с локальными переменными и стеком операндов. Это описание абстрактной машины: оно не предписывает физическое размещение кадра или представление объекта.",
+          "code": "int n = 2;\nint[] a = {n};\nint[] other = a;\nother[0] = 9;\nSystem.out.println(a[0]);"
+        }
+      ]
+    },
+    {
+      "id": "gc",
+      "title": "Сборка мусора",
+      "levelId": "jvm",
+      "order": 2,
+      "theory": [
+        {
+          "text": "Сборщик может освободить объекты, которые больше не удерживаются через цепочку сильных ссылок от корней. Цикл ссылок сам по себе удержания не создаёт. Сборка не гарантирует оперативного закрытия ресурсов, поэтому для AutoCloseable используют try-with-resources. Устройство сборщика, его журналы и параметры зависят от реализации JVM.",
+          "code": "var keep = new java.util.ArrayList<byte[]>();\nkeep.add(new byte[1024]);\nSystem.out.println(keep.size());\nkeep.clear();\nSystem.out.println(keep.size());"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "types-quiz-1",
+      "topicId": "types",
+      "format": "QUIZ",
+      "prompt": "Что напечатает программа?",
+      "options": [
+        "2.0",
+        "2.5",
+        "3.0",
+        "0"
+      ],
+      "correctOption": 0,
+      "explanation": "Деление двух int отбрасывает дробную часть, после чего 2 расширяется до 2.0.",
+      "code": "double result = 5 / 2;\nSystem.out.println(result);"
+    },
+    {
+      "id": "types-quiz-2",
+      "topicId": "types",
+      "format": "QUIZ",
+      "prompt": "Что произойдёт при компиляции?",
+      "options": [
+        "Напечатает 128",
+        "Напечатает -128",
+        "Ошибка компиляции",
+        "Ошибка при запуске"
+      ],
+      "correctOption": 2,
+      "explanation": "Константа 128 выходит за пределы byte, от -128 до 127 включительно.",
+      "code": "byte value = 128;\nSystem.out.println(value);"
+    },
+    {
+      "id": "types-quiz-3",
+      "topicId": "types",
+      "format": "QUIZ",
+      "prompt": "Что напечатает этот фрагмент?",
+      "options": [
+        "true",
+        "false",
+        "null",
+        "Будет исключение"
+      ],
+      "correctOption": 1,
+      "explanation": "Левый операнд && ложен, поэтому вызова length() на null не произойдёт.",
+      "code": "String text = null;\nSystem.out.println(text != null && text.length() > 0);"
+    },
+    {
+      "id": "types-quiz-4",
+      "topicId": "types",
+      "format": "QUIZ",
+      "prompt": "Каков результат выражения -11 % 4?",
+      "options": [
+        "1",
+        "3",
+        "-1",
+        "-3"
+      ],
+      "correctOption": 3,
+      "explanation": "Частное равно -2 после округления к нулю, остаток равен -11 - (-2 × 4) = -3."
+    },
+    {
+      "id": "types-quiz-5",
+      "topicId": "types",
+      "format": "QUIZ",
+      "prompt": "Какой тип имеет выражение b + b, если b объявлена как byte?",
+      "options": [
+        "byte",
+        "short",
+        "int",
+        "long"
+      ],
+      "correctOption": 2,
+      "explanation": "При обычном сложении оба операнда byte продвигаются до int."
+    },
+    {
+      "id": "types-card-1",
+      "topicId": "types",
+      "format": "CARD",
+      "prompt": "Что означает литерал 1L?",
+      "answer": "Целочисленная константа типа long.",
+      "explanation": "Суффикс L задаёт long. Без него литерал 1 имеет тип int."
+    },
+    {
+      "id": "types-card-2",
+      "topicId": "types",
+      "format": "CARD",
+      "prompt": "Когда исполняется правая часть a || b?",
+      "answer": "Когда a вычислилось в false.",
+      "explanation": "Истинного a уже достаточно для true, поэтому b в этом случае пропускается."
+    },
+    {
+      "id": "types-card-3",
+      "topicId": "types",
+      "format": "CARD",
+      "prompt": "Чему равно начальное значение неинициализированного поля int?",
+      "answer": "Нулю.",
+      "explanation": "Поля получают значение по умолчанию. Локальную переменную нужно определённо присвоить до чтения."
+    },
+    {
+      "id": "types-card-4",
+      "topicId": "types",
+      "format": "CARD",
+      "prompt": "Что меняет приведение (double) n перед целочисленным делением?",
+      "answer": "Деление выполняется с плавающей точкой.",
+      "explanation": "Если один операнд double, второй продвигается до double. Приведение уже полученного целого частного дробь не восстановит."
+    },
+    {
+      "id": "types-free-1",
+      "topicId": "types",
+      "format": "FREE",
+      "prompt": "Есть int done и int total, причём total > 0. Напиши выражение для доли выполненных задач.",
+      "answer": "(double) done / total",
+      "criteria": [
+        "Приведение до деления",
+        "Доля может иметь дробную часть"
+      ],
+      "explanation": "Достаточно преобразовать один операнд перед делением."
+    },
+    {
+      "id": "types-free-2",
+      "topicId": "types",
+      "format": "FREE",
+      "prompt": "Объясни, чем сравнение двух String через == отличается от вызова equals.",
+      "answer": "Для ссылок == проверяет, указывают ли они на один объект, либо обе равны null. String.equals сравнивает содержимое строк.",
+      "criteria": [
+        "Различены идентичность и содержимое",
+        "Приведён случай одинакового текста в разных объектах"
+      ],
+      "explanation": "Интернирование может привести к совпадению ссылок, поэтому для сравнения текста используют equals."
+    },
+    {
+      "id": "types-free-3",
+      "topicId": "types",
+      "format": "FREE",
+      "prompt": "Объясни, почему int n = Integer.MAX_VALUE; n++; не останавливает программу.",
+      "answer": "Результат увеличения выходит за положительную границу int и становится Integer.MIN_VALUE.",
+      "criteria": [
+        "Названа граница",
+        "Указано результирующее значение",
+        "Учтено отсутствие исключения"
+      ],
+      "explanation": "Обычная арифметика int сохраняет младшие 32 бита результата. Для проверяемого сложения есть Math.addExact."
+    },
+    {
+      "id": "loops-quiz-1",
+      "topicId": "loops",
+      "format": "QUIZ",
+      "prompt": "Что напечатает фрагмент?",
+      "options": [
+        "012",
+        "123",
+        "0123",
+        "1234"
+      ],
+      "correctOption": 0,
+      "explanation": "Проверка i < 3 останавливает цикл перед обработкой 3.",
+      "code": "for (int i = 0; i < 3; i++) {\n    System.out.print(i);\n}"
+    },
+    {
+      "id": "loops-quiz-2",
+      "topicId": "loops",
+      "format": "QUIZ",
+      "prompt": "Чему равна сумма после цикла?",
+      "options": [
+        "4",
+        "7",
+        "9",
+        "10"
+      ],
+      "correctOption": 1,
+      "explanation": "continue пропускает прибавление 3, поэтому остаются 1, 2 и 4.",
+      "code": "int total = 0;\nfor (int n = 1; n <= 4; n++) {\n    if (n == 3) continue;\n    total += n;\n}\nSystem.out.println(total);"
+    },
+    {
+      "id": "loops-quiz-3",
+      "topicId": "loops",
+      "format": "QUIZ",
+      "prompt": "Что будет, если условие do-while ложно при первой проверке?",
+      "options": [
+        "Тело не выполнится",
+        "Ошибка компиляции",
+        "Цикл бесконечен",
+        "Тело выполнится один раз"
+      ],
+      "correctOption": 3,
+      "explanation": "Тело do-while выполняется раньше первой проверки условия."
+    },
+    {
+      "id": "loops-quiz-4",
+      "topicId": "loops",
+      "format": "QUIZ",
+      "prompt": "Что произойдёт при обращении на последней итерации?",
+      "options": [
+        "Получится 8",
+        "Получится 9",
+        "ArrayIndexOutOfBoundsException",
+        "Цикл не завершится"
+      ],
+      "correctOption": 2,
+      "explanation": "У массива длины 3 последний допустимый индекс 2. Условие <= допускает индекс 3.",
+      "code": "int[] values = {8, 5, 9};\nfor (int i = 0; i <= values.length; i++) {\n    System.out.println(values[i]);\n}"
+    },
+    {
+      "id": "loops-quiz-5",
+      "topicId": "loops",
+      "format": "QUIZ",
+      "prompt": "Сколько звёздочек выведется?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "correctOption": 3,
+      "explanation": "На каждую из двух внешних итераций приходится по три внутренних.",
+      "code": "for (int row = 0; row < 2; row++) {\n    for (int col = 0; col < 3; col++) System.out.print(\"*\");\n}"
+    },
+    {
+      "id": "loops-card-1",
+      "topicId": "loops",
+      "format": "CARD",
+      "prompt": "Что выполняется после continue в обычном for со счётчиком?",
+      "answer": "Сначала выражение обновления, затем проверка условия.",
+      "explanation": "Переход пропускает оставшееся тело, но не шаг обновления for."
+    },
+    {
+      "id": "loops-card-2",
+      "topicId": "loops",
+      "format": "CARD",
+      "prompt": "Как остановить только внутренний цикл без меток?",
+      "answer": "Использовать break внутри этого цикла.",
+      "explanation": "Непомеченный break завершает ближайший окружающий цикл или switch."
+    },
+    {
+      "id": "loops-card-3",
+      "topicId": "loops",
+      "format": "CARD",
+      "prompt": "Когда лучше выбрать for-each?",
+      "answer": "При последовательном чтении элементов, когда индекс не нужен.",
+      "explanation": "Цикл скрывает продвижение по массиву или Iterable и избавляет от ручной проверки индекса."
+    },
+    {
+      "id": "loops-card-4",
+      "topicId": "loops",
+      "format": "CARD",
+      "prompt": "Как записать условие обхода всех индексов массива a слева направо?",
+      "answer": "Начать с i = 0 и продолжать, пока i < a.length.",
+      "explanation": "Последний индекс равен a.length - 1. Для пустого массива тело сразу пропускается."
+    },
+    {
+      "id": "loops-free-1",
+      "topicId": "loops",
+      "format": "FREE",
+      "prompt": "Напиши цикл подсчёта отрицательных значений в int[] values.",
+      "answer": "int count = 0; for (int value : values) { if (value < 0) count++; }",
+      "criteria": [
+        "Счётчик начинается с нуля",
+        "Каждый элемент проверяется один раз",
+        "Ноль не засчитывается"
+      ],
+      "explanation": "for-each перебирает значения, а условие отделяет отрицательные числа."
+    },
+    {
+      "id": "loops-free-2",
+      "topicId": "loops",
+      "format": "FREE",
+      "prompt": "Почему замена переменной x на 0 в for (int x : a) не обнуляет массив? Предложи способ обнуления.",
+      "answer": "x получает копию очередного int. Записывай a[i] = 0 в индексном цикле либо вызови Arrays.fill(a, 0).",
+      "criteria": [
+        "Объяснена копия примитива",
+        "Предложена запись в ячейку массива или fill"
+      ],
+      "explanation": "Присваивание локальной переменной не меняет место, из которого прочитали её начальное значение."
+    },
+    {
+      "id": "loops-free-3",
+      "topicId": "loops",
+      "format": "FREE",
+      "prompt": "Напиши цикл, печатающий int[] a с конца к началу. Что происходит с пустым массивом?",
+      "answer": "for (int i = a.length - 1; i >= 0; i--) System.out.println(a[i]); При длине 0 начальный i равен -1, поэтому итераций нет.",
+      "criteria": [
+        "Старт с последнего индекса",
+        "Шаг -1",
+        "Корректно обработана нулевая длина"
+      ],
+      "explanation": "Проверка i >= 0 включает первый элемент с индексом 0."
+    },
+    {
+      "id": "classes-quiz-1",
+      "topicId": "classes",
+      "format": "QUIZ",
+      "prompt": "Какой модификатор поля ограничивает прямой доступ к нему сильнее всего?",
+      "options": [
+        "protected",
+        "public",
+        "private",
+        "static"
+      ],
+      "correctOption": 2,
+      "explanation": "private закрывает прямой доступ извне охватывающего класса верхнего уровня."
+    },
+    {
+      "id": "classes-quiz-2",
+      "topicId": "classes",
+      "format": "QUIZ",
+      "prompt": "Что напечатает фрагмент?",
+      "options": [
+        "0",
+        "3",
+        "5",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "this.n обозначает поле текущего объекта, а n в правой части — параметр конструктора.",
+      "code": "class Box {\n    private final int n;\n    Box(int n) { this.n = n; }\n    int size() { return n; }\n}\nSystem.out.println(new Box(3).size());"
+    },
+    {
+      "id": "classes-quiz-3",
+      "topicId": "classes",
+      "format": "QUIZ",
+      "prompt": "Что произойдёт при компиляции?",
+      "options": [
+        "Будет создан пустой билет",
+        "Сработает Ticket(0)",
+        "Напечатает null",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 3,
+      "explanation": "Если конструктор объявлен явно, компилятор не создаёт конструктор по умолчанию.",
+      "code": "class Ticket { Ticket(int number) {} }\nnew Ticket();"
+    },
+    {
+      "id": "classes-quiz-4",
+      "topicId": "classes",
+      "format": "QUIZ",
+      "prompt": "Что можно делать с final List<String> tags = new ArrayList<>();?",
+      "options": [
+        "Вызвать tags.add(\"java\")",
+        "Присвоить tags = null",
+        "Присвоить tags = new ArrayList<>()",
+        "Объявление всегда некорректно"
+      ],
+      "correctOption": 0,
+      "explanation": "final фиксирует ссылку после присваивания. ArrayList остаётся изменяемым."
+    },
+    {
+      "id": "classes-quiz-5",
+      "topicId": "classes",
+      "format": "QUIZ",
+      "prompt": "Какому объекту принадлежит поле, объявленное static?",
+      "options": [
+        "У каждого экземпляра отдельная копия",
+        "Это поле связано с классом",
+        "Только первому созданному экземпляру",
+        "Только последнему экземпляру"
+      ],
+      "correctOption": 1,
+      "explanation": "Статическое поле относится к классу и не входит в состояние отдельного экземпляра."
+    },
+    {
+      "id": "classes-card-1",
+      "topicId": "classes",
+      "format": "CARD",
+      "prompt": "Для чего нужен конструктор?",
+      "answer": "Чтобы установить начальное состояние при создании экземпляра.",
+      "explanation": "Проверка входных значений в конструкторе позволяет отклонить создание объекта с недопустимым состоянием."
+    },
+    {
+      "id": "classes-card-2",
+      "topicId": "classes",
+      "format": "CARD",
+      "prompt": "Что называют инвариантом объекта?",
+      "answer": "Условие, истинное после создания объекта и сохраняемое после его операций.",
+      "explanation": "Например, конструктор и все методы изменения счёта могут поддерживать требование balance >= 0."
+    },
+    {
+      "id": "classes-card-3",
+      "topicId": "classes",
+      "format": "CARD",
+      "prompt": "Как отличить параметр name от одноимённого поля?",
+      "answer": "Явно указать this.name для поля.",
+      "explanation": "Без уточнения имя параметра скрывает поле внутри метода или конструктора."
+    },
+    {
+      "id": "classes-card-4",
+      "topicId": "classes",
+      "format": "CARD",
+      "prompt": "Когда полезен защитный снимок коллекции?",
+      "answer": "Когда объект хранит свою версию данных и вызывающий не должен менять её через прежнюю ссылку.",
+      "explanation": "Копирование отделяет структуру коллекции. Для изменяемых элементов может потребоваться отдельное копирование."
+    },
+    {
+      "id": "classes-free-1",
+      "topicId": "classes",
+      "format": "FREE",
+      "prompt": "Есть класс Thermostat. Предложи способ сохранить диапазон 10–30 при создании объекта и смене температуры.",
+      "answer": "Сделать поле private. И в конструкторе, и в setTemperature проверять 10 <= value && value <= 30, выбрасывая IllegalArgumentException до изменения состояния.",
+      "criteria": [
+        "Проверка в конструкторе",
+        "Проверка при изменении",
+        "Недопустимое значение не записывается"
+      ],
+      "explanation": "Без проверки одного из путей инвариант можно нарушить."
+    },
+    {
+      "id": "classes-free-2",
+      "topicId": "classes",
+      "format": "FREE",
+      "prompt": "Как хранить переданный конструктору int[] и безопасно возвращать его из getter?",
+      "answer": "В конструкторе сохранить values.clone(), из getter также вернуть копию внутреннего массива.",
+      "criteria": [
+        "Скопирован вход",
+        "Скопирован выход",
+        "Изменение внешнего массива безопасно для объекта"
+      ],
+      "explanation": "private не помогает, если наружу попадает ссылка на внутренний массив."
+    },
+    {
+      "id": "classes-free-3",
+      "topicId": "classes",
+      "format": "FREE",
+      "prompt": "Почему поле private с публичным сеттером для любого числа всё ещё пропускает отрицательный возраст? Что изменить?",
+      "answer": "Сеттер доступен клиенту и принимает отрицательное значение. Проверить возраст в конструкторе и сеттере либо запретить изменение после создания.",
+      "criteria": [
+        "Объяснена роль сеттера",
+        "Проверено создание объекта",
+        "Перекрыта запись недопустимого значения"
+      ],
+      "explanation": "Инкапсуляция управляет способом записи и позволяет проверить вход."
+    },
+    {
+      "id": "collections-quiz-1",
+      "topicId": "collections",
+      "format": "QUIZ",
+      "prompt": "Что напечатает код?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "В Set повтор элемента не меняет размер множества.",
+      "code": "var colors = new java.util.HashSet<String>();\ncolors.add(\"red\");\ncolors.add(\"blue\");\ncolors.add(\"red\");\nSystem.out.println(colors.size());"
+    },
+    {
+      "id": "collections-quiz-2",
+      "topicId": "collections",
+      "format": "QUIZ",
+      "prompt": "Как завершится вызов add?",
+      "options": [
+        "Добавит 4",
+        "Вернёт false",
+        "UnsupportedOperationException",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 2,
+      "explanation": "Списки, созданные List.of, не поддерживают изменение структуры.",
+      "code": "var numbers = java.util.List.of(1, 2, 3);\nnumbers.add(4);"
+    },
+    {
+      "id": "collections-quiz-3",
+      "topicId": "collections",
+      "format": "QUIZ",
+      "prompt": "Что выведет программа?",
+      "options": [
+        "tea",
+        "coffee",
+        "null",
+        "Два значения"
+      ],
+      "correctOption": 1,
+      "explanation": "Операция put заменяет значение, если запись с этим ключом уже есть.",
+      "code": "var orders = new java.util.HashMap<Integer, String>();\norders.put(7, \"tea\");\norders.put(7, \"coffee\");\nSystem.out.println(orders.get(7));"
+    },
+    {
+      "id": "collections-quiz-4",
+      "topicId": "collections",
+      "format": "QUIZ",
+      "prompt": "Какая структура подходит для чтения i-го элемента и сохранения повторов?",
+      "options": [
+        "ArrayList",
+        "HashSet",
+        "TreeSet",
+        "HashMap"
+      ],
+      "correctOption": 0,
+      "explanation": "ArrayList хранит элементы в последовательности и поддерживает get(i)."
+    },
+    {
+      "id": "collections-quiz-5",
+      "topicId": "collections",
+      "format": "QUIZ",
+      "prompt": "Что вернёт List.remove(1) здесь?",
+      "options": [
+        "20",
+        "10",
+        "true",
+        "false"
+      ],
+      "correctOption": 0,
+      "explanation": "Аргумент 1 имеет тип int, поэтому вызывается перегрузка удаления по индексу.",
+      "code": "var list = new java.util.ArrayList<>(java.util.List.of(10, 20, 30));\nSystem.out.println(list.remove(1));"
+    },
+    {
+      "id": "collections-card-1",
+      "topicId": "collections",
+      "format": "CARD",
+      "prompt": "Что означает get(key) == null у HashMap?",
+      "answer": "Ключ отсутствует либо записано значение null.",
+      "explanation": "Если карта допускает null, для различения случаев вызови containsKey(key)."
+    },
+    {
+      "id": "collections-card-2",
+      "topicId": "collections",
+      "format": "CARD",
+      "prompt": "Как сохранить порядок первого появления уникальных элементов?",
+      "answer": "Добавлять элементы в LinkedHashSet.",
+      "explanation": "В обычном режиме LinkedHashSet сохраняет порядок вставки, а повторное add существующего элемента его не переставляет."
+    },
+    {
+      "id": "collections-card-3",
+      "topicId": "collections",
+      "format": "CARD",
+      "prompt": "Какие позиции принимает List.get(i) для размера n?",
+      "answer": "От 0 до n - 1.",
+      "explanation": "Индекс n выходит за пределы. Для пустого списка допустимых индексов нет."
+    },
+    {
+      "id": "collections-card-4",
+      "topicId": "collections",
+      "format": "CARD",
+      "prompt": "Что даёт параметр String в List<String>?",
+      "answer": "Компилятор проверяет, что элементы добавляются как строки, и возвращаемый get имеет тип String.",
+      "explanation": "Параметр типа позволяет обнаружить несовместимый тип уже при компиляции."
+    },
+    {
+      "id": "collections-free-1",
+      "topicId": "collections",
+      "format": "FREE",
+      "prompt": "Построй частоты слов из List<String> words. Порядок вывода не важен.",
+      "answer": "var counts = new HashMap<String, Integer>(); for (String word : words) counts.merge(word, 1, Integer::sum);",
+      "criteria": [
+        "Ключ — слово",
+        "Первое вхождение получает 1",
+        "Повтор увеличивает счётчик"
+      ],
+      "explanation": "merge вставляет начальное значение и применяет операцию сложения, если значение уже есть."
+    },
+    {
+      "id": "collections-free-2",
+      "topicId": "collections",
+      "format": "FREE",
+      "prompt": "Нужно удалить из изменяемого списка все null. Предложи способ без удаления из списка внутри for-each.",
+      "answer": "list.removeIf(java.util.Objects::isNull); Для ArrayList также можно удалить через iterator.remove() после next().",
+      "criteria": [
+        "Удалены все null",
+        "Выбран метод изменения, совместимый с обходом"
+      ],
+      "explanation": "removeIf управляет обходом и удалением. Из структурно немодифицируемого списка вместо удаления можно построить новый."
+    },
+    {
+      "id": "collections-free-3",
+      "topicId": "collections",
+      "format": "FREE",
+      "prompt": "Из ArrayList<Integer> нужно убрать значение 3. Как выбрать правильную перегрузку?",
+      "answer": "list.remove(Integer.valueOf(3));",
+      "criteria": [
+        "Выбран аргумент Integer",
+        "Различены индекс и значение"
+      ],
+      "explanation": "Аргумент типа Integer выбирает перегрузку remove(Object), которая удалит первое совпадение."
+    },
+    {
+      "id": "equality-quiz-1",
+      "topicId": "equality",
+      "format": "QUIZ",
+      "prompt": "Какое утверждение следует из x.equals(y)?",
+      "options": [
+        "x == y",
+        "x.hashCode() == y.hashCode()",
+        "Объекты имеют одинаковый адрес",
+        "y обязан быть строкой"
+      ],
+      "correctOption": 1,
+      "explanation": "Контракт Object требует совпадения хеш-кодов равных объектов."
+    },
+    {
+      "id": "equality-quiz-2",
+      "topicId": "equality",
+      "format": "QUIZ",
+      "prompt": "Что напечатает программа?",
+      "options": [
+        "true",
+        "Код не компилируется",
+        "false",
+        "Зависит от хеша"
+      ],
+      "correctOption": 2,
+      "explanation": "Массивы наследуют Object.equals, который сравнивает идентичность. Для элементов есть Arrays.equals.",
+      "code": "System.out.println(new int[]{3}.equals(new int[]{3}));"
+    },
+    {
+      "id": "equality-quiz-3",
+      "topicId": "equality",
+      "format": "QUIZ",
+      "prompt": "Что напечатает программа?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "У record с одинаковыми компонентами сгенерированные equals и hashCode согласованы.",
+      "code": "record BookId(int number) {}\nvar books = new java.util.HashSet<BookId>();\nbooks.add(new BookId(5));\nbooks.add(new BookId(5));\nSystem.out.println(books.size());"
+    },
+    {
+      "id": "equality-quiz-4",
+      "topicId": "equality",
+      "format": "QUIZ",
+      "prompt": "Какая сигнатура переопределяет Object.equals?",
+      "options": [
+        "boolean equals(Point other)",
+        "static boolean equals(Object other)",
+        "public boolean equals(Object other)",
+        "public int equals(Object other)"
+      ],
+      "correctOption": 2,
+      "explanation": "Параметр переопределения имеет тип Object. Метод equals(Point) был бы другой перегрузкой."
+    },
+    {
+      "id": "equality-quiz-5",
+      "topicId": "equality",
+      "format": "QUIZ",
+      "prompt": "Что обычно произойдёт с хеш-таблицей при постоянном hashCode() для всех ключей при корректном equals?",
+      "options": [
+        "Ключи потеряют возможность сравниваться",
+        "Программа перестанет компилироваться",
+        "Все значения станут равными",
+        "Коллизии участятся, поиск может замедлиться"
+      ],
+      "correctOption": 3,
+      "explanation": "Одинаковый хеш допустим, но снижает пользу распределения записей по хешам."
+    },
+    {
+      "id": "equality-card-1",
+      "topicId": "equality",
+      "format": "CARD",
+      "prompt": "Какие свойства есть у корректного equals?",
+      "answer": "Рефлексивность, симметрия, транзитивность, согласованность. Сравнение ненулевого объекта с null даёт false.",
+      "explanation": "Симметрия требует одинакового ответа в обоих направлениях, а транзитивность связывает цепочку равенств."
+    },
+    {
+      "id": "equality-card-2",
+      "topicId": "equality",
+      "format": "CARD",
+      "prompt": "Чем перегрузка equals(MyType) опасна в коллекции?",
+      "answer": "Коллекция опирается на метод equals(Object), поэтому такая перегрузка не заменяет проверку по умолчанию.",
+      "explanation": "Аннотация @Override позволяет обнаружить неправильную сигнатуру при компиляции."
+    },
+    {
+      "id": "equality-card-3",
+      "topicId": "equality",
+      "format": "CARD",
+      "prompt": "Что доказывает совпадение двух хеш-кодов?",
+      "answer": "Совпадение хешей само по себе ничего не доказывает о равенстве объектов.",
+      "explanation": "Количество возможных int ограничено, и разные объекты могут иметь один хеш."
+    },
+    {
+      "id": "equality-card-4",
+      "topicId": "equality",
+      "format": "CARD",
+      "prompt": "Как сравнить содержимое двух int[]?",
+      "answer": "Вызвать Arrays.equals(left, right).",
+      "explanation": "Перегрузка для int[] сравнивает длины и значения в соответствующих позициях."
+    },
+    {
+      "id": "equality-free-1",
+      "topicId": "equality",
+      "format": "FREE",
+      "prompt": "Есть объект UserKey с полями id и displayName. Равенство должно зависеть только от неизменяемого long id. Какими будут методы?",
+      "answer": "equals(Object o) возвращает o instanceof UserKey key && id == key.id для final-класса. hashCode() возвращает Long.hashCode(id).",
+      "criteria": [
+        "Проверен тип",
+        "Сравнивается только id",
+        "Хеш согласован с id"
+      ],
+      "explanation": "Изменение отображаемого имени не меняет идентичность ключа."
+    },
+    {
+      "id": "equality-free-2",
+      "topicId": "equality",
+      "format": "FREE",
+      "prompt": "Почему не стоит хранить изменяемый ArrayList как ключ HashMap и затем менять его содержимое?",
+      "answer": "Равенство и хеш списка зависят от элементов. После изменения поиск может пойти в область нового хеша, а запись окажется сохранена по прежнему. Для неизменяемых элементов можно взять List.copyOf.",
+      "criteria": [
+        "Названа зависимость хеша от элементов",
+        "Объяснена причина отказа поиска",
+        "Предложен стабильный ключ"
+      ],
+      "explanation": "Map предупреждает, что поведение после такого изменения ключа не определено контрактом."
+    },
+    {
+      "id": "equality-free-3",
+      "topicId": "equality",
+      "format": "FREE",
+      "prompt": "Придумай тест, который обнаружит несовпадение hashCode у объектов, равных по equals.",
+      "answer": "Создать разные экземпляры с одинаковыми значимыми полями. Проверить equals в обе стороны и равенство их hashCode. Повторить с разными наборами полей.",
+      "criteria": [
+        "Экземпляры созданы отдельно",
+        "Проверено ожидаемое равенство",
+        "Сопоставлены хеши"
+      ],
+      "explanation": "Проверка хеша целенаправленно ловит нарушение, которое могло бы случайно остаться незаметным при одном вызове коллекции."
+    },
+    {
+      "id": "threads-quiz-1",
+      "topicId": "threads",
+      "format": "QUIZ",
+      "prompt": "Какие результаты вывода допустимы?",
+      "options": [
+        "Только AB",
+        "Только BA",
+        "AB или BA",
+        "Только A"
+      ],
+      "correctOption": 2,
+      "explanation": "При отсутствии порядка между двумя печатями планировщик допускает оба порядка. join ждёт, пока печать B завершится, но вызывается лишь после печати A.",
+      "code": "Thread t = new Thread(() -> System.out.print(\"B\"));\nt.start();\nSystem.out.print(\"A\");\nt.join();"
+    },
+    {
+      "id": "threads-quiz-2",
+      "topicId": "threads",
+      "format": "QUIZ",
+      "prompt": "Оба потока выполняют n++ один раз, где volatile int n начинается с 0. Что может увидеть главный поток после двух join?",
+      "options": [
+        "Только 2",
+        "1 или 2",
+        "0, 1 или 2",
+        "Только 1"
+      ],
+      "correctOption": 1,
+      "explanation": "Если оба потока прочитают 0 до записи, каждый запишет 1. Если второй прочитает сохранённую единицу, запишет 2."
+    },
+    {
+      "id": "threads-quiz-3",
+      "topicId": "threads",
+      "format": "QUIZ",
+      "prompt": "Как два блока synchronized(lock) взаимодействуют при одном lock?",
+      "options": [
+        "Могут одновременно выполняться разными потоками",
+        "Один из них всегда пропускается",
+        "Запускаются в порядке объявления",
+        "В каждый момент монитор принадлежит максимум одному потоку"
+      ],
+      "correctOption": 3,
+      "explanation": "Взаимное исключение действует для одного монитора. Тот же поток может войти в удерживаемый монитор повторно."
+    },
+    {
+      "id": "threads-quiz-4",
+      "topicId": "threads",
+      "format": "QUIZ",
+      "prompt": "Что делает Thread.sleep, вызванный внутри synchronized?",
+      "options": [
+        "Приостанавливает текущий поток с сохранением захваченных мониторов",
+        "Освобождает все мониторы",
+        "Будит все потоки на мониторе",
+        "Завершает текущий поток"
+      ],
+      "correctOption": 0,
+      "explanation": "sleep не отдаёт захваченные мониторы, поэтому другие потоки могут продолжать ждать освобождения."
+    },
+    {
+      "id": "threads-quiz-5",
+      "topicId": "threads",
+      "format": "QUIZ",
+      "prompt": "Что выведет код после успешного вызова join() без тайм-аута?",
+      "options": [
+        "0",
+        "7",
+        "0 или 7",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "После завершения join действия рабочего потока видимы вызвавшему потоку.",
+      "code": "int[] box = {0};\nThread t = new Thread(() -> box[0] = 7);\nt.start();\nt.join();\nSystem.out.println(box[0]);"
+    },
+    {
+      "id": "threads-card-1",
+      "topicId": "threads",
+      "format": "CARD",
+      "prompt": "Что произойдёт при прямом вызове run() у new Thread(runnable)?",
+      "answer": "Runnable выполнится в вызывающем потоке.",
+      "explanation": "Для запуска отдельного потока вызывают start(). Обычный вызов run остаётся вызовом метода."
+    },
+    {
+      "id": "threads-card-2",
+      "topicId": "threads",
+      "format": "CARD",
+      "prompt": "Как дождаться освобождения условия при помощи Object.wait()?",
+      "answer": "Внутри synchronized для того же монитора проверять условие в while и ждать через monitor.wait().",
+      "explanation": "wait временно освобождает этот монитор. После повторного захвата нужно снова проверить условие, в том числе из-за ложных пробуждений."
+    },
+    {
+      "id": "threads-card-3",
+      "topicId": "threads",
+      "format": "CARD",
+      "prompt": "Откуда берётся deadlock при двух блокировках?",
+      "answer": "Потоки могут удерживать по одной блокировке и ждать освобождения другой.",
+      "explanation": "Единый порядок захвата этих блокировок устраняет такой цикл ожидания."
+    },
+    {
+      "id": "threads-card-4",
+      "topicId": "threads",
+      "format": "CARD",
+      "prompt": "Как атомарно увеличить общий целочисленный счётчик без явного монитора?",
+      "answer": "Хранить значение в AtomicInteger и вызвать incrementAndGet().",
+      "explanation": "AtomicInteger связывает чтение, вычисление и обновление в одну атомарную операцию."
+    },
+    {
+      "id": "threads-free-1",
+      "topicId": "threads",
+      "format": "FREE",
+      "prompt": "Один поток пишет data = 42 и затем ready = true. Второй читает data только после чтения true. Что можно сделать с ready и почему?",
+      "answer": "Сделать ready volatile. Публиковать true после записи data. Чтение true от этой записи устанавливает happens-before и делает предшествующую запись data видимой.",
+      "criteria": [
+        "volatile у ready",
+        "Соблюдён порядок записи",
+        "Объяснена видимость data"
+      ],
+      "explanation": "Гарантия опирается на отношение happens-before, включая порядок действий в каждом потоке."
+    },
+    {
+      "id": "threads-free-2",
+      "topicId": "threads",
+      "format": "FREE",
+      "prompt": "Какие гарантии о видимости и завершении даёт успешный join() без тайм-аута? Почему sleep(100) другую задачу не заменяет?",
+      "answer": "join ждёт завершения указанного потока и устанавливает happens-before для его действий. sleep ждёт время и сам по себе этих гарантий не даёт.",
+      "criteria": [
+        "Описано завершение",
+        "Объяснена видимость",
+        "Различены join и sleep"
+      ],
+      "explanation": "Длительность работы зависит от планирования. Само истечение интервала не синхронизирует память."
+    },
+    {
+      "id": "threads-free-3",
+      "topicId": "threads",
+      "format": "FREE",
+      "prompt": "Два метода переводят деньги между разными счетами, захватывая оба монитора. Как убрать риск взаимной блокировки для двух счетов?",
+      "answer": "Задать единый порядок по уникальному неизменяемому идентификатору счёта и в обоих направлениях брать мониторы в этом порядке. Для перевода на себя обработать одну блокировку или возврат.",
+      "criteria": [
+        "Оба пути используют один порядок",
+        "Порядок не меняется",
+        "Учтён перевод на себя"
+      ],
+      "explanation": "При общем порядке один поток не может удерживать второй монитор и одновременно ждать первый, если другой следует тому же правилу."
+    },
+    {
+      "id": "memory-quiz-1",
+      "topicId": "memory",
+      "format": "QUIZ",
+      "prompt": "Какая область JVM общая для потоков и служит для размещения экземпляров и массивов согласно модели JVMS?",
+      "options": [
+        "Куча",
+        "Стек JVM главного потока",
+        "Регистр pc",
+        "Стек операндов кадра"
+      ],
+      "correctOption": 0,
+      "explanation": "Куча общая. Например, ссылка в кадре потока может указывать на массив в куче."
+    },
+    {
+      "id": "memory-quiz-2",
+      "topicId": "memory",
+      "format": "QUIZ",
+      "prompt": "Что напечатает программа и почему?",
+      "options": [
+        "5, потому что копируется массив",
+        "8, потому что копируется ссылка",
+        "0, потому что кадр очищается",
+        "Исключение из-за двух ссылок"
+      ],
+      "correctOption": 1,
+      "explanation": "Вызов получает копию ссылки. Через неё метод меняет тот же массив, который читает вызывающий код.",
+      "code": "class Writer { static void write(int[] data) { data[0] = 8; } }\nint[] values = {5};\nWriter.write(values);\nSystem.out.println(values[0]);"
+    },
+    {
+      "id": "memory-quiz-3",
+      "topicId": "memory",
+      "format": "QUIZ",
+      "prompt": "Что описывает java.lang.StackOverflowError при обычной неограниченной рекурсии?",
+      "options": [
+        "Нехватку места для продолжения стека JVM потока",
+        "Только заполнение старого поколения",
+        "Исчерпание файловых дескрипторов",
+        "Сбой компиляции рекурсивного метода"
+      ],
+      "correctOption": 0,
+      "explanation": "У каждого вложенного вызова есть кадр. Если вычислению нужен стек больше допустимого, возникает StackOverflowError."
+    },
+    {
+      "id": "memory-quiz-4",
+      "topicId": "memory",
+      "format": "QUIZ",
+      "prompt": "Какой детали о ссылках JVMS не требует?",
+      "options": [
+        "Ссылка может обозначать объект",
+        "Есть специальная ссылка null",
+        "Физическое представление ссылки всегда прямой адрес объекта",
+        "Ссылки могут храниться в локальных переменных"
+      ],
+      "correctOption": 2,
+      "explanation": "JVMS задаёт поведение ссылок, оставляя выбор представления реализации."
+    },
+    {
+      "id": "memory-quiz-5",
+      "topicId": "memory",
+      "format": "QUIZ",
+      "prompt": "Какое утверждение про Metaspace верно?",
+      "options": [
+        "Спецификация требует это имя для любой JVM",
+        "Это имя подсистемы HotSpot для метаданных классов",
+        "Это другое имя рабочего стека каждого потока",
+        "В Metaspace всегда лежат все массивы"
+      ],
+      "correctOption": 1,
+      "explanation": "JVMS определяет область методов как абстракцию. HotSpot использует Metaspace для метаданных классов, но название и устройство не обязательны для других JVM.",
+      "jdk": "HotSpot JDK 25"
+    },
+    {
+      "id": "memory-card-1",
+      "topicId": "memory",
+      "format": "CARD",
+      "prompt": "Какие две области внутри кадра описывает JVMS для вычисления обычного метода?",
+      "answer": "Массив локальных переменных и стек операндов.",
+      "explanation": "Стек операндов передаёт значения между инструкциями. Кадр также содержит связь с runtime constant pool текущего класса."
+    },
+    {
+      "id": "memory-card-2",
+      "topicId": "memory",
+      "format": "CARD",
+      "prompt": "У каждого ли потока свой регистр pc?",
+      "answer": "Да. Для выполняемого не-native метода он содержит адрес текущей инструкции JVM, а для native метода его значение не определено.",
+      "explanation": "Точки исполнения разных потоков отслеживаются независимо."
+    },
+    {
+      "id": "memory-card-3",
+      "topicId": "memory",
+      "format": "CARD",
+      "prompt": "Где в модели JVM находятся runtime constant pools классов?",
+      "answer": "В области методов.",
+      "explanation": "JVMS описывает pool каждого класса или интерфейса как представление таблицы констант во время выполнения."
+    },
+    {
+      "id": "memory-card-4",
+      "topicId": "memory",
+      "format": "CARD",
+      "prompt": "Можно ли по Java-коду определить точный размер объекта в байтах для любой JVM?",
+      "answer": "Нет. Влияют реализация, представление ссылок, заголовок и выравнивание.",
+      "explanation": "JVMS не фиксирует внутреннюю структуру объектов. Оценивать размер нужно для конкретной конфигурации."
+    },
+    {
+      "id": "memory-free-1",
+      "topicId": "memory",
+      "format": "FREE",
+      "prompt": "Есть локальная переменная Object item = new Object(). Объясни разницу между ссылкой, объектом и оговоркой про JIT.",
+      "answer": "Кадр метода в абстрактной модели хранит значение локальной переменной, то есть ссылку. Созданный объект относится к куче. Реализация может устранить наблюдаемо лишнее выделение памяти.",
+      "criteria": [
+        "Различены ссылка и объект",
+        "Ссылка связана с кадром",
+        "Физическое размещение не выведено из исходника"
+      ],
+      "explanation": "Оптимизация исполнения обязана сохранять наблюдаемое поведение программы."
+    },
+    {
+      "id": "memory-free-2",
+      "topicId": "memory",
+      "format": "FREE",
+      "prompt": "В рекурсивном методе пропущен базовый случай. Как объяснить ошибку и исправить подход?",
+      "answer": "Вложенные вызовы накапливают кадры, пока не исчерпают предел стека. Добавь достижимый базовый случай и уменьши размер подзадачи на каждом шаге. Для глубокой рекурсии оцени итеративный алгоритм.",
+      "criteria": [
+        "Объяснены кадры",
+        "Предложен достижимый базовый случай",
+        "Назван шаг приближения к нему"
+      ],
+      "explanation": "Размер доступной глубины зависит от JVM, метода и настроек, поэтому одного числа для всех запусков нет."
+    },
+    {
+      "id": "memory-free-3",
+      "topicId": "memory",
+      "format": "FREE",
+      "prompt": "Процесс HotSpot растёт при неизменном объёме занятой Java-кучи. Почему графика кучи мало для вывода об утечке?",
+      "answer": "У процесса есть и другие потребители памяти: Metaspace, стеки потоков, код JIT, нативные выделения. Нужно сопоставить данные по этим областям и объём памяти процесса.",
+      "criteria": [
+        "Различены heap и память процесса",
+        "Приведены хотя бы две другие области",
+        "Предложено измерение"
+      ],
+      "explanation": "Метрики выделенной кучи и полной памяти процесса отвечают на разные вопросы."
+    },
+    {
+      "id": "gc-quiz-1",
+      "topicId": "gc",
+      "format": "QUIZ",
+      "prompt": "Два объекта ссылаются друг на друга, а путь от корней к ним отсутствует. Что может сделать GC?",
+      "options": [
+        "Освободить оба объекта",
+        "Освободить только второй",
+        "Освободить только после ручного разрыва цикла",
+        "Немедленно вызвать пользовательский callback для каждого"
+      ],
+      "correctOption": 0,
+      "explanation": "Циклические связи не создают достижимость извне, поэтому сами по себе не мешают сборке."
+    },
+    {
+      "id": "gc-quiz-2",
+      "topicId": "gc",
+      "format": "QUIZ",
+      "prompt": "Что гарантирует возврат System.gc() о конкретном недостижимом объекте?",
+      "options": [
+        "Объект освобождён",
+        "Куча вернулась ОС",
+        "Будет ровно одна сборка",
+        "Факт освобождения не гарантируется"
+      ],
+      "correctOption": 3,
+      "explanation": "Вызов предлагает JVM приложить усилия к сборке. Контракт не обещает освобождения выбранного объекта."
+    },
+    {
+      "id": "gc-quiz-3",
+      "topicId": "gc",
+      "format": "QUIZ",
+      "prompt": "Что выведет фрагмент?",
+      "options": [
+        "true",
+        "false",
+        "null",
+        "Зависит от GC"
+      ],
+      "correctOption": 0,
+      "explanation": "После явного clear референт удалён из объекта Reference, поэтому get возвращает null независимо от сборки.",
+      "code": "Object item = new Object();\nvar ref = new java.lang.ref.WeakReference<>(item);\nref.clear();\nSystem.out.println(ref.get() == null);"
+    },
+    {
+      "id": "gc-quiz-4",
+      "topicId": "gc",
+      "format": "QUIZ",
+      "prompt": "Почему статический Map может удерживать объекты дольше нужного?",
+      "options": [
+        "Он превращает все значения в числа",
+        "Путь через живой класс и карту сохраняет сильные ссылки на записи",
+        "Сборщик всегда пропускает HashMap",
+        "Статические карты не могут удалять записи"
+      ],
+      "correctOption": 1,
+      "explanation": "Пока карта сама удерживается и запись остаётся в ней, значение достижимо через карту. Удаление либо ограничение размера помогает контролировать срок удержания."
+    },
+    {
+      "id": "gc-quiz-5",
+      "topicId": "gc",
+      "format": "QUIZ",
+      "prompt": "Что применить, чтобы закрывать AutoCloseable при выходе из блока, в том числе при исключении в теле?",
+      "options": [
+        "System.gc()",
+        "Thread.sleep()",
+        "try-with-resources",
+        "Присваивание null"
+      ],
+      "correctOption": 2,
+      "explanation": "При выходе Java вызывает close для ресурсов, успешно созданных в заголовке."
+    },
+    {
+      "id": "gc-card-1",
+      "topicId": "gc",
+      "format": "CARD",
+      "prompt": "Что такое корни GC?",
+      "answer": "Начальные точки, от которых анализируют достижимость объектов, например живые ссылки из стека и ссылки JNI.",
+      "explanation": "Конкретный набор и способ обхода зависят от реализации. От корней строится граф достижимых объектов."
+    },
+    {
+      "id": "gc-card-2",
+      "topicId": "gc",
+      "format": "CARD",
+      "prompt": "Почему нельзя полагаться на немедленную сборку после присваивания null?",
+      "answer": "Могут остаться другие ссылки. Даже у недостижимого объекта момент освобождения не фиксирован.",
+      "explanation": "Присваивание обновляет одну ссылку; решение о запуске GC остаётся за JVM."
+    },
+    {
+      "id": "gc-card-3",
+      "topicId": "gc",
+      "format": "CARD",
+      "prompt": "Что такое stop-the-world-пауза?",
+      "answer": "Интервал, в котором JVM приостанавливает потоки приложения для этапа своей работы, например для части сборки.",
+      "explanation": "Даже сборщики с конкурентными фазами могут использовать короткие паузы."
+    },
+    {
+      "id": "gc-card-4",
+      "topicId": "gc",
+      "format": "CARD",
+      "prompt": "Что показывает рост занятой кучи между сборками?",
+      "answer": "Приложение выделяет память, но сам рост между сборками не позволяет отличить временные объекты от удерживаемых.",
+      "explanation": "Сравнивай серии измерений при сопоставимой нагрузке и исследуй цепочки удержания."
+    },
+    {
+      "id": "gc-free-1",
+      "topicId": "gc",
+      "format": "FREE",
+      "prompt": "Долгоживущий список хранит крупные результаты всех запросов. Почему GC не помогает и что изменить?",
+      "answer": "Список сохраняет сильные ссылки, поэтому результаты достижимы. Хранить только нужный диапазон, удалять просроченные записи или использовать кэш с ограничением размера.",
+      "criteria": [
+        "Названа цепочка удержания",
+        "Предложен способ ограничить объём",
+        "Сохранены необходимые данные"
+      ],
+      "explanation": "Длительное удержание часто связано с политикой хранения приложения."
+    },
+    {
+      "id": "gc-free-2",
+      "topicId": "gc",
+      "format": "FREE",
+      "prompt": "Почему тест с System.gc(); assert ref.get() == null; ненадёжен для WeakReference? Как проверять код, который реагирует на отсутствие объекта?",
+      "answer": "System.gc не обещает сборку к моменту assert. Для ветки с отсутствующим референтом можно вызвать ref.clear() либо подставить источник, уже возвращающий null.",
+      "criteria": [
+        "Объяснена зависимость от GC",
+        "Предложено детерминированное состояние",
+        "Различены тест поведения программы и тест JVM"
+      ],
+      "explanation": "Явная подготовка состояния отделяет проверку логики приложения от планирования сборки."
+    },
+    {
+      "id": "gc-free-3",
+      "topicId": "gc",
+      "format": "FREE",
+      "prompt": "Отдельные запросы периодически тормозят. Как проверить гипотезу о задержках GC на HotSpot JDK 25?",
+      "answer": "Записать времена задержек запросов и журналы GC, например с -Xlog:gc*. Сопоставить интервалы, длительности пауз и нагрузку. При необходимости собрать JFR и проверить выделения и паузы.",
+      "criteria": [
+        "Собраны времена с обеих сторон",
+        "Измерена длительность пауз",
+        "Вывод требует совпадения и проверки других причин"
+      ],
+      "explanation": "Высокая частота выделений сама по себе не доказывает, что пользовательский запрос задержался на паузе GC.",
+      "jdk": "HotSpot JDK 25"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "types-diagnostic-basic-1",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Что получится из 9 / 4 при двух операндах int?",
+      "options": [
+        "2.25",
+        "2",
+        "3",
+        "Исключение"
+      ],
+      "correctOption": 1,
+      "explanation": "При делении int дробная часть отбрасывается."
+    },
+    {
+      "id": "types-diagnostic-basic-2",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Какое значение можно присвоить переменной boolean без преобразований?",
+      "options": [
+        "0",
+        "1",
+        "true",
+        "«да»"
+      ],
+      "correctOption": 2,
+      "explanation": "У boolean только два значения, true и false."
+    },
+    {
+      "id": "types-diagnostic-basic-3",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Какой оператор обозначает равенство примитивных чисел?",
+      "options": [
+        "=",
+        ":=",
+        "!=",
+        "=="
+      ],
+      "correctOption": 3,
+      "explanation": "Один знак = присваивает, а == сравнивает значения."
+    },
+    {
+      "id": "types-diagnostic-advanced-1",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведет этот код?",
+      "options": [
+        "120",
+        "130",
+        "-126",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 2,
+      "explanation": "Составное присваивание включает обратное сужающее приведение к byte.",
+      "code": "byte n = 120;\nn += 10;\nSystem.out.println(n);"
+    },
+    {
+      "id": "types-diagnostic-advanced-2",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Чему после вычисления выражения равно x?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctOption": 0,
+      "explanation": "x++ возвращает старое значение, 0. Оно не больше нуля, поэтому второй инкремент пропускается.",
+      "code": "int x = 0;\nboolean flag = x++ > 0 && x++ < 10;\nSystem.out.println(x);"
+    },
+    {
+      "id": "types-diagnostic-advanced-3",
+      "topicId": "types",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Каков вывод?",
+      "options": [
+        "33",
+        "24",
+        "123",
+        "6"
+      ],
+      "correctOption": 2,
+      "explanation": "Операторы + применяются слева направо. После появления строки каждое следующее + склеивает текст.",
+      "code": "System.out.println(1 + \"2\" + 3);"
+    },
+    {
+      "id": "loops-diagnostic-basic-1",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Какой цикл гарантированно входит в тело до проверки условия?",
+      "options": [
+        "while",
+        "do-while",
+        "for-each",
+        "for"
+      ],
+      "correctOption": 1,
+      "explanation": "В do-while проверка стоит после тела."
+    },
+    {
+      "id": "loops-diagnostic-basic-2",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Сколько раз сработает while (falseCondition), если falseCondition изначально false?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Всегда бесконечно"
+      ],
+      "correctOption": 0,
+      "explanation": "Условие проверяется до первой итерации."
+    },
+    {
+      "id": "loops-diagnostic-basic-3",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "BASIC",
+      "prompt": "Что делает continue без метки?",
+      "options": [
+        "Выходит из метода",
+        "Сбрасывает счётчик",
+        "Переходит к продолжению ближайшего цикла",
+        "Завершает все циклы"
+      ],
+      "correctOption": 2,
+      "explanation": "Оставшаяся часть текущей итерации пропускается."
+    },
+    {
+      "id": "loops-diagnostic-advanced-1",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведется?",
+      "options": [
+        "12",
+        "24",
+        "246",
+        "12345"
+      ],
+      "correctOption": 1,
+      "explanation": "Значение x удваивается до печати. break не даёт вывести 8.",
+      "code": "int x = 1;\nwhile (x < 6) {\n    x *= 2;\n    if (x == 8) break;\n    System.out.print(x);\n}"
+    },
+    {
+      "id": "loops-diagnostic-advanced-2",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Сколько раз выполнится hits++?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "9"
+      ],
+      "correctOption": 0,
+      "explanation": "При первом i счётчик увеличится для j = 0. При j = 1 break outer завершает внешний цикл целиком.",
+      "code": "int hits = 0;\nouter: for (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == 1) break outer;\n        hits++;\n    }\n}\nSystem.out.println(hits);"
+    },
+    {
+      "id": "loops-diagnostic-advanced-3",
+      "topicId": "loops",
+      "levelId": "basics",
+      "difficulty": "ADVANCED",
+      "prompt": "Чему равен k после цикла?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctOption": 3,
+      "explanation": "При проверке k = 3 сравнение ложно, но постинкремент уже увеличил k до 4.",
+      "code": "int k = 0;\nwhile (k++ < 3) { }\nSystem.out.println(k);"
+    },
+    {
+      "id": "classes-diagnostic-basic-1",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Как получить текущий объект внутри обычного метода экземпляра?",
+      "options": [
+        "this",
+        "super",
+        "static",
+        "new"
+      ],
+      "correctOption": 0,
+      "explanation": "this ссылается на экземпляр, на котором вызван метод."
+    },
+    {
+      "id": "classes-diagnostic-basic-2",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Может ли обычный класс иметь конструкторы с разным числом параметров?",
+      "options": [
+        "Нет",
+        "Только если класс abstract",
+        "Да",
+        "Только при одном поле"
+      ],
+      "correctOption": 2,
+      "explanation": "Java разрешает перегрузку конструкторов по списку типов параметров."
+    },
+    {
+      "id": "classes-diagnostic-basic-3",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Что объявляет метод с модификатором static?",
+      "options": [
+        "Метод экземпляра",
+        "Метод класса",
+        "Поле экземпляра",
+        "Конструктор"
+      ],
+      "correctOption": 1,
+      "explanation": "Такой метод вызывается без экземпляра и не имеет this."
+    },
+    {
+      "id": "classes-diagnostic-advanced-1",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведет программа?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "Статическое поле одно на класс, поэтому оба конструктора меняют один счётчик.",
+      "code": "class Visit { static int count; Visit() { count++; } }\nnew Visit();\nnew Visit();\nSystem.out.println(Visit.count);"
+    },
+    {
+      "id": "classes-diagnostic-advanced-2",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведет обращение через переменную Base?",
+      "options": [
+        "base",
+        "sub",
+        "base и sub",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "Для переопределённого метода реализация выбирается по фактическому классу объекта.",
+      "code": "class Base { String label() { return \"base\"; } }\nclass Sub extends Base { @Override String label() { return \"sub\"; } }\nBase item = new Sub();\nSystem.out.println(item.label());"
+    },
+    {
+      "id": "classes-diagnostic-advanced-3",
+      "topicId": "classes",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Какой способ защищает собственный порядок списка строк от последующего изменения исходного списка?",
+      "options": [
+        "Хранить исходную ссылку в final",
+        "Привести ArrayList к List",
+        "Хранить результат List.copyOf(source)",
+        "Переименовать входной параметр"
+      ],
+      "correctOption": 2,
+      "explanation": "List.copyOf возвращает немодифицируемый список, не отражающий изменения исходной изменяемой коллекции."
+    },
+    {
+      "id": "collections-diagnostic-basic-1",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Какой интерфейс описывает пары «ключ — значение»?",
+      "options": [
+        "Set",
+        "Queue",
+        "Map",
+        "List"
+      ],
+      "correctOption": 2,
+      "explanation": "Map предоставляет операции доступа к значению по ключу."
+    },
+    {
+      "id": "collections-diagnostic-basic-2",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Может ли список содержать два равных элемента?",
+      "options": [
+        "Да",
+        "Нет",
+        "Только пустые строки",
+        "Только при разных типах"
+      ],
+      "correctOption": 0,
+      "explanation": "В List равные элементы занимают отдельные позиции."
+    },
+    {
+      "id": "collections-diagnostic-basic-3",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "BASIC",
+      "prompt": "Что вернёт size() сразу после создания HashSet без элементов?",
+      "options": [
+        "null",
+        "1",
+        "-1",
+        "0"
+      ],
+      "correctOption": 3,
+      "explanation": "Новый пустой набор содержит ноль элементов."
+    },
+    {
+      "id": "collections-diagnostic-advanced-1",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Что напечатает этот код?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 1,
+      "explanation": "TreeSet сравнивает элементы переданным компаратором. Для строк одинаковой длины сравнение даёт ноль.",
+      "code": "var keys = new java.util.TreeSet<String>(java.util.Comparator.comparingInt(String::length));\nkeys.add(\"sun\");\nkeys.add(\"sky\");\nSystem.out.println(keys.size());"
+    },
+    {
+      "id": "collections-diagnostic-advanced-2",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Какой вывод получится после изменения исходного списка?",
+      "options": [
+        "[x]",
+        "[y]",
+        "[]",
+        "Исключение"
+      ],
+      "correctOption": 1,
+      "explanation": "Collections.unmodifiableList создаёт представление исходного списка и отражает изменения через исходную ссылку.",
+      "code": "var source = new java.util.ArrayList<>(java.util.List.of(\"x\"));\nvar view = java.util.Collections.unmodifiableList(source);\nsource.set(0, \"y\");\nSystem.out.println(view);"
+    },
+    {
+      "id": "collections-diagnostic-advanced-3",
+      "topicId": "collections",
+      "levelId": "core",
+      "difficulty": "ADVANCED",
+      "prompt": "Какое утверждение об обходе HashMap гарантируется API?",
+      "options": [
+        "Ключи по возрастанию",
+        "Ключи по убыванию",
+        "Порядок вставки",
+        "Порядок не гарантируется"
+      ],
+      "correctOption": 3,
+      "explanation": "Наблюдаемый порядок конкретной карты не является частью контракта HashMap."
+    },
+    {
+      "id": "equality-diagnostic-basic-1",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "Что сравнивает == у двух переменных обычного ссылочного типа?",
+      "options": [
+        "Содержимое всех полей",
+        "Ссылки",
+        "Хеш-коды",
+        "Только классы"
+      ],
+      "correctOption": 1,
+      "explanation": "Оператор проверяет ссылочную идентичность, включая случай двух null."
+    },
+    {
+      "id": "equality-diagnostic-basic-2",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "Какое значение возвращает \"java\".equals(null)?",
+      "options": [
+        "true",
+        "null",
+        "false",
+        "Исключение"
+      ],
+      "correctOption": 2,
+      "explanation": "Ненулевая строка не равна null."
+    },
+    {
+      "id": "equality-diagnostic-basic-3",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "Как называется ситуация равных хешей у двух неравных объектов?",
+      "options": [
+        "Коллизия",
+        "Наследование",
+        "Блокировка",
+        "Сериализация"
+      ],
+      "correctOption": 0,
+      "explanation": "Коллизия допустима и разрешается уточнением равенства."
+    },
+    {
+      "id": "equality-diagnostic-advanced-1",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведет сравнение двух record с отдельными массивами одинакового содержимого?",
+      "options": [
+        "true",
+        "Ошибка компиляции",
+        "Зависит от случайного хеша",
+        "false"
+      ],
+      "correctOption": 3,
+      "explanation": "Сгенерированный equals для ссылочного компонента применяет его равенство. У массивов это сравнение идентичности.",
+      "code": "record Batch(int[] ids) {}\nSystem.out.println(new Batch(new int[]{4}).equals(new Batch(new int[]{4})));"
+    },
+    {
+      "id": "equality-diagnostic-advanced-2",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "Base.equals считает Base равным Sub по id, а Sub.equals принимает только Sub. Какое свойство прямо нарушено для одинаковых id с обеих сторон?",
+      "options": [
+        "Рефлексивность",
+        "Симметрия",
+        "Согласованность во времени",
+        "Равенство с null"
+      ],
+      "correctOption": 1,
+      "explanation": "Base.equals(Sub) истинно, а Sub.equals(Base) ложно. Направление вызова меняет ответ."
+    },
+    {
+      "id": "equality-diagnostic-advanced-3",
+      "topicId": "equality",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "Что выведет программа?",
+      "options": [
+        "false",
+        "0",
+        "true",
+        "Ошибка компиляции"
+      ],
+      "correctOption": 2,
+      "explanation": "Arrays.deepEquals заходит во вложенные массивы и сравнивает их элементы.",
+      "code": "Object[] a = {new int[]{4, 8}};\nObject[] b = {new int[]{4, 8}};\nSystem.out.println(java.util.Arrays.deepEquals(a, b));"
+    },
+    {
+      "id": "threads-diagnostic-basic-1",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "Что запускает исполнение new Thread(task) в отдельном потоке?",
+      "options": [
+        "wait()",
+        "start()",
+        "run() при прямом вызове",
+        "join()"
+      ],
+      "correctOption": 1,
+      "explanation": "start запускает поток и вызывает его run в новом потоке."
+    },
+    {
+      "id": "threads-diagnostic-basic-2",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "К чему привязана блокировка экземплярного synchronized метода?",
+      "options": [
+        "К имени метода",
+        "К пакету класса",
+        "К монитору this",
+        "К текущему потоку"
+      ],
+      "correctOption": 2,
+      "explanation": "Два метода на одном экземпляре используют один монитор this."
+    },
+    {
+      "id": "threads-diagnostic-basic-3",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "BASIC",
+      "prompt": "Чего ожидает t.join() без тайм-аута, если t запущен?",
+      "options": [
+        "Завершения t",
+        "Начала t",
+        "Входа t в монитор",
+        "Перехода t в sleep"
+      ],
+      "correctOption": 0,
+      "explanation": "join возвращается после завершения t, если вызов успешно завершился."
+    },
+    {
+      "id": "threads-diagnostic-advanced-1",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "Как завершится код при обычном запуске без прерывания?",
+      "options": [
+        "Печатается ok",
+        "Ошибка компиляции",
+        "Вечное ожидание",
+        "IllegalMonitorStateException"
+      ],
+      "correctOption": 3,
+      "explanation": "Для wait поток обязан владеть монитором объекта. Здесь синхронизированного блока нет.",
+      "code": "Object lock = new Object();\nlock.wait(1);\nSystem.out.println(\"ok\");"
+    },
+    {
+      "id": "threads-diagnostic-advanced-2",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "Что можно заключить из того, что пишущий поток вошёл в synchronized(a), а читающий в synchronized(b), где a и b — разные объекты?",
+      "options": [
+        "Эти мониторы сами по себе не публикуют запись из одного критического участка в другой",
+        "Запись видна всегда",
+        "Обе операции получают общий глобальный монитор",
+        "Значение гарантированно останется исходным"
+      ],
+      "correctOption": 0,
+      "explanation": "Правило синхронизации через монитор требует выхода и последующего входа в один и тот же монитор."
+    },
+    {
+      "id": "threads-diagnostic-advanced-3",
+      "topicId": "threads",
+      "levelId": "advanced",
+      "difficulty": "ADVANCED",
+      "prompt": "У t два рабочих потока, каждый вызывает incrementAndGet() на общем AtomicInteger(0). Что гарантировано после успешного join обоих?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Или 1, или 2"
+      ],
+      "correctOption": 2,
+      "explanation": "При атомарных обновлениях каждый вызов учитывается однажды, а join дожидается обоих."
+    },
+    {
+      "id": "memory-diagnostic-basic-1",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "Какая область принадлежит одному потоку по JVMS?",
+      "options": [
+        "Куча",
+        "Область методов",
+        "Его стек JVM",
+        "Runtime constant pool класса"
+      ],
+      "correctOption": 2,
+      "explanation": "У каждого потока есть собственный стек JVM."
+    },
+    {
+      "id": "memory-diagnostic-basic-2",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "Когда создаётся кадр метода в модели JVM?",
+      "options": [
+        "При каждом вызове метода",
+        "При первой загрузке JDK",
+        "При сборке мусора",
+        "После возврата значения"
+      ],
+      "correctOption": 0,
+      "explanation": "Кадр существует для конкретного вызова метода."
+    },
+    {
+      "id": "memory-diagnostic-basic-3",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "Какая ошибка уместна, когда JVM не может выделить объект в куче и сборка не освобождает достаточно места?",
+      "options": [
+        "IOException",
+        "OutOfMemoryError",
+        "ClassCastException",
+        "ArithmeticException"
+      ],
+      "correctOption": 1,
+      "explanation": "Недостаток доступной памяти в куче может привести к OutOfMemoryError."
+    },
+    {
+      "id": "memory-diagnostic-advanced-1",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "JVMS допускает размещение кадров в куче реализации. Как это согласуется с понятием стека JVM?",
+      "options": [
+        "Операции с кадрами всё равно организованы как стек",
+        "Каждый кадр становится общим полем всех Java-объектов",
+        "Стека JVM больше нет в спецификации",
+        "Только main имеет кадр"
+      ],
+      "correctOption": 0,
+      "explanation": "Стек задаёт логический порядок создания и удаления кадров, а выбор физического размещения оставлен JVM."
+    },
+    {
+      "id": "memory-diagnostic-advanced-2",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "Куча стабильна, но HotSpot сообщает OutOfMemoryError: Metaspace. Что исследовать первым?",
+      "options": [
+        "Элементы каждого int[]",
+        "Метаданные классов и удержание загрузчиков",
+        "Приоритет main",
+        "Порядок итерации HashMap"
+      ],
+      "correctOption": 1,
+      "explanation": "В HotSpot превышение возможности размещения метаданных может произойти независимо от заполнения Java-кучи.",
+      "jdk": "HotSpot JDK 25"
+    },
+    {
+      "id": "memory-diagnostic-advanced-3",
+      "topicId": "memory",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "Что произойдёт при запуске этого учебного фрагмента на HotSpot JDK 25 с обычным конечным стеком?",
+      "options": [
+        "Печатается 1",
+        "Печатается 0",
+        "StackOverflowError",
+        "Рекурсия сразу оптимизируется до цикла"
+      ],
+      "correctOption": 2,
+      "explanation": "HotSpot JDK 25 не устраняет эту рекурсию. Каждый вызов углубляет стек, пока очередной кадр нельзя разместить.",
+      "code": "class Loop { static int call() { return call(); } }\nSystem.out.println(Loop.call());",
+      "jdk": "HotSpot JDK 25"
+    },
+    {
+      "id": "gc-diagnostic-basic-1",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "Что делает объект кандидатом на обычную сборку при отсутствии специальных ссылок?",
+      "options": [
+        "Потеря путей от корней GC",
+        "Имя, состоящее из одного символа",
+        "Пустой конструктор",
+        "Перемещение в другой пакет"
+      ],
+      "correctOption": 0,
+      "explanation": "Сборщик ориентируется на достижимость объекта, а не на имена и организацию исходников."
+    },
+    {
+      "id": "gc-diagnostic-basic-2",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "У объекта две сильные ссылки из живых объектов. Одну заменили на null. Что следует из второй?",
+      "options": [
+        "Объект обязательно собран",
+        "Сохраняется путь, удерживающий объект",
+        "Сборка отключится для всей кучи",
+        "Объект станет WeakReference"
+      ],
+      "correctOption": 1,
+      "explanation": "Одного оставшегося сильного пути достаточно для удержания."
+    },
+    {
+      "id": "gc-diagnostic-basic-3",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "BASIC",
+      "prompt": "Как освободить файловый ресурс, возвращающий AutoCloseable, сразу после обработки?",
+      "options": [
+        "Ожидать следующей сборки",
+        "Удалить ссылку",
+        "Вызвать System.gc()",
+        "Использовать try-with-resources"
+      ],
+      "correctOption": 3,
+      "explanation": "В этом случае закрытие инициирует сам язык при выходе из блока."
+    },
+    {
+      "id": "gc-diagnostic-advanced-1",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "Как G1 в HotSpot JDK 25 организует кучу?",
+      "options": [
+        "По одному стеку на класс",
+        "Как набор регионов",
+        "Как отдельную кучу каждого потока",
+        "Как единственную неделимую страницу"
+      ],
+      "correctOption": 1,
+      "explanation": "G1 делит кучу на регионы и может выбирать регионы для эвакуации. Это свойство G1, а не требование JVMS.",
+      "jdk": "HotSpot JDK 25 · G1"
+    },
+    {
+      "id": "gc-diagnostic-advanced-2",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "Попадание объекта в очередь ReferenceQueue после обработки ссылки доказывает возврат страниц памяти ОС?",
+      "options": [
+        "Да, всегда",
+        "Да, только в молодом поколении",
+        "Нет, это разные события",
+        "Только после System.gc()"
+      ],
+      "correctOption": 2,
+      "explanation": "Очередь сообщает о состоянии ссылочного объекта. Возврат страниц системе зависит от реализации и политики JVM."
+    },
+    {
+      "id": "gc-diagnostic-advanced-3",
+      "topicId": "gc",
+      "levelId": "jvm",
+      "difficulty": "ADVANCED",
+      "prompt": "Что нужно анализировать, если heap dump показывает мало экземпляров класса кэша, но его вклад в удерживаемую память огромен?",
+      "options": [
+        "Только число экземпляров",
+        "Только имена переменных",
+        "Порядок методов в исходнике",
+        "Пути удержания и объекты, для которых кэш доминирует над доступом от корней"
+      ],
+      "correctOption": 3,
+      "explanation": "Небольшой объект может удерживать большой граф. Число экземпляров не показывает размер памяти, которая освободилась бы при устранении этих путей."
+    }
+  ]
+}
